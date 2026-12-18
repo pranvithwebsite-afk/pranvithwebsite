@@ -132,6 +132,31 @@ nav.cine-nav a:hover,
   color: #171310;
 }
 
+.pill.pill-albora {
+  gap: 10px;
+  padding: 12px 20px;
+  background: transparent;
+  border: 1px solid #f5c542;
+  color: #f5c542;
+  white-space: nowrap;
+}
+
+nav.cine-nav a.pill-albora:hover {
+  background: #f5c542;
+  color: #171310;
+}
+
+/* the two buttons need the room on narrower laptops and tablets */
+@media (min-width: 701px) and (max-width: 1300px) {
+  nav.cine-nav { gap: 16px; }
+  nav.cine-nav .pill { gap: 8px; padding: 11px 15px; white-space: nowrap; }
+}
+
+@media (min-width: 701px) and (max-width: 1100px) {
+  nav.cine-nav { gap: 10px; font-size: 10px; letter-spacing: 1px; }
+  nav.cine-nav .pill { padding: 9px 11px; font-size: 10px; letter-spacing: 1px; }
+}
+
 /* Main sections */
 main > section {
   margin: 0 5%;

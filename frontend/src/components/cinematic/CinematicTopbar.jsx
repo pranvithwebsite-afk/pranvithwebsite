@@ -95,6 +95,11 @@ const CinematicTopbar = () => {
         >
           LET’S TALK <span>↗</span>
         </a>
+
+        {/* a full page load: the host serves the ALBORA AI page at this address */}
+        <a className="pill pill-albora" href="/albora">
+          ALBORA AI <span>↗</span>
+        </a>
       </nav>
     </header>
   );

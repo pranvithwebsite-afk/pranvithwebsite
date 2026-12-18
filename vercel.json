@@ -23,6 +23,23 @@
   ],
   "routes": [
     {
+      "src": "/albora",
+      "status": 308,
+      "headers": { "Location": "/albora/" }
+    },
+    {
+      "src": "/albora/",
+      "dest": "https://albora-license.alboraai.workers.dev/account"
+    },
+    {
+      "src": "/albora/(account|account\\.js|app\\.css|photos/[a-z-]+\\.jpg)",
+      "dest": "https://albora-license.alboraai.workers.dev/$1"
+    },
+    {
+      "src": "/albora/(account|device|billing)/(.*)",
+      "dest": "https://albora-license.alboraai.workers.dev/$1/$2"
+    },
+    {
       "src": "/api/(.*)",
       "dest": "/api/index.py"
     },
