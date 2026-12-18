@@ -17,6 +17,7 @@ const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
 const PaymentSuccess = lazy(() => import('./pages/PaymentSuccess'));
 const PaymentFailed = lazy(() => import('./pages/PaymentFailed'));
 const AlboraAi = lazy(() => import('./pages/AlboraAi'));
+const AlboraAdmin = lazy(() => import('./pages/AlboraAdmin'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 const RouteFallback = () => (
@@ -54,6 +55,7 @@ const PublicApp = () => (
         <Route path="/wedding-cinematography" element={<ServicePage type="wedding" />} />
         <Route path="/drone-cinematography" element={<ServicePage type="drone" />} />
         <Route path="/albora" element={<AlboraAi />} />
+        <Route path="/albora/admin" element={<AlboraAdmin />} />
         <Route path="/preview/albora-ai" element={<AlboraAi />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
