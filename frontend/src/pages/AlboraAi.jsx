@@ -360,13 +360,13 @@ const AlboraAi = () => {
               </div>
             </div>
 
-            <div className="grid gap-6 p-6 lg:grid-cols-12 lg:p-8">
-              <div className="flex flex-col justify-between rounded-2xl border border-zinc-800/80 bg-[#070709] p-5 lg:col-span-12">
+            <div className="grid gap-6 p-3 sm:p-6 lg:grid-cols-12 lg:p-8">
+              <div className="flex flex-col justify-between rounded-2xl border border-zinc-800/80 bg-[#070709] p-3 sm:p-5 lg:col-span-12">
                 <div className="mb-3 flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-zinc-500">
                   <span>Sample spread · {activePreset.label}</span>
                 </div>
 
-                <div className="relative grid min-h-[280px] grid-cols-12 grid-rows-2 gap-3 rounded-xl border border-dashed border-[#F5C542]/30 bg-[#0B0B0E] p-3.5">
+                <div className="relative grid min-h-[280px] grid-cols-12 grid-rows-2 gap-1.5 sm:gap-3 rounded-xl border border-dashed border-[#F5C542]/30 bg-[#0B0B0E] p-2 sm:p-3.5">
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-y-2 left-1/2 w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-[#F5C542]/50 to-transparent"
@@ -375,9 +375,9 @@ const AlboraAi = () => {
                   {activePreset.frames.map((frame, i) => (
                     <div
                       key={i}
-                      className={`${frame.span} relative flex flex-col justify-end overflow-hidden rounded-lg border border-white/10 bg-gradient-to-br ${frame.tone} p-3 transition duration-300 hover:border-[#F5C542]/60`}
+                      className={`${frame.span} relative flex flex-col justify-end overflow-hidden rounded-lg border border-white/10 bg-gradient-to-br ${frame.tone} p-1 sm:p-3 transition duration-300 hover:border-[#F5C542]/60`}
                     >
-                      <span className="inline-flex w-fit rounded bg-black/60 px-2 py-0.5 text-[10px] font-medium tracking-wide text-zinc-200 backdrop-blur">
+                      <span className="inline-flex w-fit rounded bg-black/60 px-1 py-0.5 sm:px-2 text-[10px] font-medium tracking-wide text-zinc-200 backdrop-blur">
                         {frame.label}
                       </span>
                     </div>
