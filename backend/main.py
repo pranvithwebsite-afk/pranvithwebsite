@@ -566,7 +566,7 @@ class PageIn(BaseModel):
     published: bool = True
 
 
-CMS_PAGE_KEYS = {"home", "courses", "about", "assets", "works", "hire", "privacy", "terms"}
+CMS_PAGE_KEYS = {"home", "courses", "about", "assets", "works", "hire", "privacy", "terms", "albora-ai"}
 CMS_PAGE_PATHS = {
     "home": "/",
     "courses": "/courses",
@@ -576,6 +576,7 @@ CMS_PAGE_PATHS = {
     "hire": "/hire",
     "privacy": "/privacy",
     "terms": "/privacy#terms",
+    "albora-ai": "/preview/albora-ai",
 }
 CMS_STATUSES = {"published", "draft", "hidden"}
 CMS_SECTION_TYPES = {

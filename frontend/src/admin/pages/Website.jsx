@@ -12,6 +12,7 @@ const requiredPages = [
   { title: 'Hire From Us', page_key: 'hire', path: '/hire' },
   { title: 'Privacy Policy', page_key: 'privacy', path: '/privacy#privacy' },
   { title: 'Terms & Conditions', page_key: 'terms', path: '/privacy#terms' },
+  { title: 'ALBORA AI – Auto Album Studio', page_key: 'albora-ai', path: '/preview/albora-ai' },
 ];
 
 const mergeRequiredPages = (items = []) => requiredPages.map((required) => {
