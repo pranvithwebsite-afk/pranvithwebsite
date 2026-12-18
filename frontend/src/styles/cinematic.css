@@ -754,7 +754,9 @@ main > .home-hero {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, #0d0b0a 0%, #0d0b0a80 25%, transparent 60%);
+  background:
+    linear-gradient(90deg, #0d0b0a 0%, #0d0b0a99 25%, transparent 62%),
+    linear-gradient(0deg, #0d0b0a 0%, transparent 24%);
   pointer-events: none;
 }
 
