@@ -53,6 +53,7 @@ const PublicApp = () => (
         <Route path="/commercial-video-production" element={<ServicePage type="commercial" />} />
         <Route path="/wedding-cinematography" element={<ServicePage type="wedding" />} />
         <Route path="/drone-cinematography" element={<ServicePage type="drone" />} />
+        <Route path="/albora" element={<AlboraAi />} />
         <Route path="/preview/albora-ai" element={<AlboraAi />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
