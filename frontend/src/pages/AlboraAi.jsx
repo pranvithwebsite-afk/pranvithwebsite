@@ -17,6 +17,7 @@ import {
   MessageCircle,
   ShieldCheck,
 } from 'lucide-react';
+import { subscribeNewsletter } from '../lib/api';
 
 const FEATURES = [
   {
@@ -168,8 +169,7 @@ const AlboraAi = () => {
   const [activePresetId, setActivePresetId] = useState('editorial');
   const [selectedPlan, setSelectedPlan] = useState('Founding Studio');
   const [email, setEmail] = useState('');
-  const [studioName, setStudioName] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState('idle'); // idle | sending | saved | error
 
   useEffect(() => {
     const previousTitle = document.title;
@@ -181,10 +181,17 @@ const AlboraAi = () => {
 
   const activePreset = SPREAD_PRESETS.find((p) => p.id === activePresetId) || SPREAD_PRESETS[0];
 
-  const handleWaitlistSubmit = (e) => {
+  // Saves through the site's existing subscriber endpoint, which stores the email only.
+  const handleWaitlistSubmit = async (e) => {
     e.preventDefault();
-    if (!email.trim()) return;
-    setSubmitted(true);
+    if (!email.trim() || status === 'sending') return;
+    setStatus('sending');
+    try {
+      const data = await subscribeNewsletter(email.trim());
+      setStatus(data?.success ? 'saved' : 'error');
+    } catch {
+      setStatus('error');
+    }
   };
 
   const handleSelectPlan = (planName) => {
@@ -580,10 +587,10 @@ const AlboraAi = () => {
               Reserve early access for founding studio pricing, priority onboarding, and direct input on wedding album presets.
             </p>
 
-            {submitted ? (
-              <div className="mx-auto mt-8 inline-flex items-center gap-2.5 rounded-2xl border border-emerald-500/35 bg-emerald-500/10 px-6 py-4 text-sm font-medium text-emerald-300">
+            {status === 'saved' ? (
+              <div role="status" className="mx-auto mt-8 inline-flex items-center gap-2.5 rounded-2xl border border-emerald-500/35 bg-emerald-500/10 px-6 py-4 text-sm font-medium text-emerald-300">
                 <CheckCircle2 size={18} />
-                Beta request reserved for <span className="font-bold text-white">{email}</span> ({selectedPlan}).
+                Saved <span className="font-bold text-white">{email}</span> to the early access list.
               </div>
             ) : (
               <form
@@ -591,27 +598,27 @@ const AlboraAi = () => {
                 className="mx-auto mt-8 flex max-w-xl flex-col gap-3 sm:flex-row"
               >
                 <input
-                  type="text"
-                  value={studioName}
-                  onChange={(e) => setStudioName(e.target.value)}
-                  placeholder="Studio / Name (optional)"
-                  className="w-full rounded-full border border-zinc-800 bg-[#070709] px-5 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-[#F5C542] focus:outline-none sm:w-48"
-                />
-                <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your studio email"
+                  aria-label="Studio email"
                   className="w-full flex-1 rounded-full border border-zinc-800 bg-[#070709] px-5 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-[#F5C542] focus:outline-none"
                 />
                 <button
                   type="submit"
+                  disabled={status === 'sending'}
                   className="shrink-0 rounded-full bg-gradient-to-r from-[#F5C542] via-[#FFD966] to-[#D4AF37] px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-[#050506] shadow-[0_0_24px_rgba(245,197,66,0.3)] transition hover:brightness-110"
                 >
-                  Join Beta
+                  {status === 'sending' ? 'Saving…' : 'Join Beta'}
                 </button>
               </form>
+            )}
+            {status === 'error' && (
+              <p role="alert" className="mt-4 text-sm text-red-300">
+                We couldn’t save your email. Please try again, or write to info@pranvithdop.com.
+              </p>
             )}
           </div>
         </section>
@@ -687,6 +694,7 @@ const AlboraAi = () => {
 
         <div className="mx-auto mt-10 flex max-w-7xl flex-wrap items-center justify-between gap-4 border-t border-zinc-900 px-6 pt-6 text-[11px] text-zinc-500">
           <span>© 2026 ALBORA AI – Auto Album Studio · PranvithDOP</span>
+          <Link to="/" className="font-semibold text-[#F5C542] hover:text-white">Return to PranvithDOP.com</Link>
           <span>Hyderabad, India</span>
         </div>
       </footer>
